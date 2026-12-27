@@ -61,6 +61,13 @@
   display: none;
 }
 
+/* dark theme: light ink on a dark sheet; screen only, so prints stay black on white */
+@media screen {
+  :root[data-theme="dark"] .eg-sheet { background: #1b1f26; color: #e4e8ee; }
+  :root[data-theme="dark"] .eg-sheet .step { color: #e4e8ee; }
+  :root[data-theme="dark"] .eg-sheet .step.current { color: #6ea8ff; }
+}
+
 @media print {
   .eg-sheet { cursor: default; }
   .eg-sheet .step.current { color: #000; }

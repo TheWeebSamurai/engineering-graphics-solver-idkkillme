@@ -18,6 +18,34 @@
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
+/* Dark theme: screen only, so printing stays black on white */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #1b1f26;
+    --desk: #101318;
+    --panel: #161a20;
+    --line: #313844;
+    --ink: #e4e8ee;
+    --ink-soft: #9aa4b2;
+    --accent: #7fabee;
+    --accent-soft: #223049;
+    --pass: #6cc48c;
+    --fail: #f0857d;
+  }
+  :root[data-theme="dark"] .btn:hover { border-color: #4a5364; }
+  :root[data-theme="dark"] .btn:active { background: #252b35; }
+  :root[data-theme="dark"] .btn:disabled { color: #626b78; }
+  :root[data-theme="dark"] .btn-primary { background: #2f5fa7; border-color: #2f5fa7; color: #ffffff; }
+  :root[data-theme="dark"] .btn-primary:hover { background: #3a6dba; border-color: #3a6dba; }
+  :root[data-theme="dark"] .error-wrap,
+  :root[data-theme="dark"] .checks li.fail { border-color: #6e3a37; }
+  :root[data-theme="dark"] .error-wrap { background: #2a1b1b; }
+  :root[data-theme="dark"] .sheet-wrap { border-color: var(--line); }
+  :root[data-theme="dark"] .empty-state { background: rgba(27, 31, 38, 0.92); }
+  :root[data-theme="dark"] .step-list li.active button { border-color: #3d5a86; }
+}
+
 * { box-sizing: border-box; }
 
 html, body {
@@ -49,6 +77,7 @@ h1, h2, h3, p { margin: 0; }
   border-bottom: 1px solid var(--line);
   flex: 0 0 auto;
 }
+.theme-toggle { margin-left: auto; align-self: center; }
 .app-name {
   font-size: 17px;
   font-weight: 650;

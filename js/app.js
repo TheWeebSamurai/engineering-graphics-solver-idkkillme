@@ -5,6 +5,7 @@ window.EG = window.EG || {};
   const $ = (id) => document.getElementById(id);
   const STORAGE_KEY = 'eg.lastJson';
   const DEFAULT_SPEED = 1500;
+  const THEME_KEY = 'eg.theme';
 
   const els = {
     copyPrompt: $('copy-prompt'),
@@ -39,6 +40,7 @@ window.EG = window.EG || {};
     stepList: $('step-list'),
     checks: $('checks'),
     answers: $('answers'),
+    themeToggle: $('theme-toggle'),
   };
 
   const r = EG.createRenderer(els.sheet);
@@ -313,6 +315,21 @@ window.EG = window.EG || {};
     window.print();
   }
 
+  // ---------- theme ----------
+
+  // index.html sets data-theme before first paint; this keeps the button in step with it
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const dark = theme === 'dark';
+    els.themeToggle.textContent = dark ? 'Light mode' : 'Dark mode';
+  }
+
+  function toggleTheme() {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(theme);
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* storage unavailable */ }
+  }
+
   // ---------- wiring ----------
 
   function populateExamples() {
@@ -350,6 +367,7 @@ window.EG = window.EG || {};
   }
 
   function wire() {
+    els.themeToggle.addEventListener('click', toggleTheme);
     els.copyPrompt.addEventListener('click', () => {
       copyWithFeedback(els.copyPrompt, EG.PROMPT || '');
     });
@@ -424,6 +442,7 @@ window.EG = window.EG || {};
 
   function init() {
     populateExamples();
+    setTheme(document.documentElement.dataset.theme);
     wire();
     setPlayButton();
     restore();

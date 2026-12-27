@@ -11,6 +11,8 @@ Turns an LLM's step-by-step JSON solution into a rendered, step-through engineer
 
 New steps are drawn progressively. Going back or jumping to a step draws instantly, and so does everything when the OS reduced-motion setting is on.
 
+The button in the top bar switches between light and dark mode. Printing is always black on white.
+
 ## Add an example
 
 `examples/*.json` and `js/examples.js` are generated. Do not edit them by hand. To add an example, define the solution dict in `tests/gen-examples.py` and add it to the `examples` list at the bottom of that script. Then run:

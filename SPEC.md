@@ -92,6 +92,7 @@ Classes: each step is <g class="step" data-step="i">; each element gets class "s
 All drawing CSS lives in css/drawing.css (owned by the renderer author). Black ink on white sheet, current step in a single accent colour.
 
 ## DOM ids (index.html)
+Top bar: #theme-toggle (button; light/dark, sets data-theme on <html>, saved as localStorage eg.theme, defaults to the OS setting; print is always light)
 Input panel: #copy-prompt (button), #json-input (textarea), #load-btn, #example-select (select, first option value ""),
   #error-box (hidden attr when empty; app fills it), #copy-errors (button, inside #error-wrap), #error-wrap (container, hidden)
 Sheet: <svg id="sheet">, #zoom-in, #zoom-out, #zoom-fit, #toggle-construction (checkbox, checked),
