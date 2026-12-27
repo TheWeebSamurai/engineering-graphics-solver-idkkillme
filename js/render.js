@@ -1,0 +1,359 @@
+window.EG = window.EG || {};
+(function () {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const D = Math.PI / 180;
+  // Sizes in screen pixels; converted to user units (mm) using the current pixels-per-unit.
+  const PX = { point: 3, font: 14, labelGap: 6, arrow: 10, arrowHalf: 3.2, gap: 3, over: 4, hatch: 5, ang: 8 };
+  let uid = 0;
+
+  const f = (n) => Math.round(n * 1000) / 1000;
+  const mk = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  // world (y up) -> svg (y down)
+  const sy = (y) => -y;
+  const polyStr = (P) => P.map((q) => `${f(q.x)},${f(q.y)}`).join(' ');
+
+  // Catmull-Rom through svg-space points -> cubic bezier path
+  function smoothD(P, closed) {
+    const n = P.length;
+    const at = (i) => (closed ? P[(i + n) % n] : P[Math.max(0, Math.min(n - 1, i))]);
+    let d = `M${f(P[0].x)} ${f(P[0].y)}`;
+    const last = closed ? n : n - 1;
+    for (let i = 0; i < last; i++) {
+      const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+      const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+      const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      d += `C${f(c1x)} ${f(c1y)} ${f(c2x)} ${f(c2y)} ${f(p2.x)} ${f(p2.y)}`;
+    }
+    return closed ? d + 'Z' : d;
+  }
+
+  // Arc in world coords, CCW from start for sweep degrees (y up), drawn in svg space.
+  function arcD(cx, cy, r, start, sweep) {
+    const P = (a) => `${f(cx + r * Math.cos(a * D))},${f(sy(cy + r * Math.sin(a * D)))}`;
+    const large = sweep > 180 ? 1 : 0;
+    // CCW in y-up is CCW-decreasing svg angle, so sweep-flag is 0
+    return `M${P(start)} A${f(r)} ${f(r)} 0 ${large} 0 ${P(start + sweep)}`;
+  }
+
+  function drawShape(c, s) {
+    const style = `s-${s.style || 'construction'}`;
+    const add = c.add;
+    switch (s.type) {
+      case 'line':
+        mk('line', { class: `${style} t-line`, x1: f(s.x1), y1: f(sy(s.y1)), x2: f(s.x2), y2: f(sy(s.y2)) }, c.g);
+        return;
+      case 'polyline': {
+        const P = s.pts.map((q) => ({ x: q.x, y: sy(q.y) }));
+        const d = s.smooth
+          ? smoothD(P, s.closed)
+          : 'M' + P.map((q) => `${f(q.x)} ${f(q.y)}`).join('L') + (s.closed ? 'Z' : '');
+        mk('path', { class: `${style} t-polyline`, d }, c.g);
+        return;
+      }
+      case 'circle':
+        if (s.r > 0) mk('circle', { class: `${style} t-circle`, cx: f(s.cx), cy: f(sy(s.cy)), r: f(s.r) }, c.g);
+        return;
+      case 'arc': {
+        const raw = s.end - s.start;
+        if (s.r <= 0) return;
+        if (Math.abs(raw) >= 359.99) {
+          mk('circle', { class: `${style} t-arc`, cx: f(s.cx), cy: f(sy(s.cy)), r: f(s.r) }, c.g);
+          return;
+        }
+        const sweep = ((raw % 360) + 360) % 360;
+        if (sweep < 1e-9) return;
+        mk('path', { class: `${style} t-arc`, d: arcD(s.cx, s.cy, s.r, s.start, sweep) }, c.g);
+        return;
+      }
+      case 'point': {
+        const cx = f(s.x), cy = f(sy(s.y));
+        if (!s.label) return; // unnamed helper points are not drawn
+        const dot = mk('circle', { class: `${style} t-point`, cx, cy, r: 2 }, c.g);
+        add((p) => dot.setAttribute('r', f(PX.point / p)));
+        const t = mk('text', { class: 't-label', x: cx, y: cy }, c.g);
+        t.textContent = s.label;
+        add((p) => {
+          t.setAttribute('x', f(s.x + PX.labelGap / p));
+          t.setAttribute('y', f(sy(s.y) - PX.labelGap / p));
+          t.setAttribute('font-size', f(PX.font / p));
+        });
+        return;
+      }
+      case 'text': {
+        const t = mk('text', { class: `${style} t-text`, x: f(s.x), y: f(sy(s.y)) }, c.g);
+        t.textContent = s.text;
+        add((p) => t.setAttribute('font-size', f(PX.font / p)));
+        return;
+      }
+      case 'xy': {
+        const g = mk('g', { class: `${style} t-xy` }, c.g);
+        mk('line', { x1: f(s.x1), y1: 0, x2: f(s.x2), y2: 0 }, g);
+        const tx = mk('text', { class: 't-axislbl', 'text-anchor': 'end' }, g);
+        const ty = mk('text', { class: 't-axislbl', 'text-anchor': 'start' }, g);
+        tx.textContent = 'X';
+        ty.textContent = 'Y';
+        add((p) => {
+          const fs = f(PX.font / p), off = f(PX.labelGap / p);
+          tx.setAttribute('x', f(s.x1 - (PX.labelGap + 2) / p));
+          tx.setAttribute('y', f(-off));
+          ty.setAttribute('x', f(s.x2 + (PX.labelGap + 2) / p));
+          ty.setAttribute('y', f(-off));
+          tx.setAttribute('font-size', fs);
+          ty.setAttribute('font-size', fs);
+        });
+        return;
+      }
+      case 'hatch':
+        drawHatch(c, s);
+        return;
+      case 'dim':
+        drawDim(c, s);
+        return;
+      case 'angle':
+        drawAngle(c, s);
+        return;
+      default:
+        return;
+    }
+  }
+
+  function drawHatch(c, s) {
+    const id = `eg-clip-${++uid}`;
+    const clip = mk('clipPath', { id }, c.defs);
+    const poly = mk('polygon', {}, clip);
+    const path = mk('path', { class: 's-section t-hatch', 'clip-path': `url(#${id})` }, c.g);
+    const Q = s.pts.map((q) => ({ x: q.x, y: sy(q.y) }));
+    poly.setAttribute('points', polyStr(Q));
+    const xs = Q.map((q) => q.x), ys = Q.map((q) => q.y);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    c.add((p) => {
+      // 45 degree lines x - y = k, spaced PX.hatch screen pixels apart
+      const cmin = x0 - y1, cmax = x1 - y0;
+      if (cmax <= cmin) { path.setAttribute('d', ''); return; }
+      let step = (PX.hatch / p) * Math.SQRT2;
+      if ((cmax - cmin) / step > 600) step = (cmax - cmin) / 600;
+      let d = '';
+      for (let k = cmin; k <= cmax; k += step) {
+        d += `M${f(x0 - 1)} ${f(x0 - 1 - k)}L${f(x1 + 1)} ${f(x1 + 1 - k)}`;
+      }
+      path.setAttribute('d', d);
+    });
+  }
+
+  function drawDim(c, s) {
+    const A = { x: s.x1, y: s.y1 }, B = { x: s.x2, y: s.y2 };
+    const L = Math.hypot(B.x - A.x, B.y - A.y);
+    const grp = mk('g', { class: 's-construction t-dim' }, c.g);
+    if (L < 1e-9) { grp.style.display = 'none'; return; }
+    const u = { x: (B.x - A.x) / L, y: (B.y - A.y) / L };
+    const n = { x: -u.y, y: u.x }; // left of from -> to
+    const o = s.offset, sg = o < 0 ? -1 : 1;
+    const ext1 = mk('line', { class: 't-ext' }, grp), ext2 = mk('line', { class: 't-ext' }, grp);
+    const dl1 = mk('line', { class: 't-dimline' }, grp), dl2 = mk('line', { class: 't-dimline' }, grp);
+    const arr1 = mk('polygon', { class: 't-arrow' }, grp), arr2 = mk('polygon', { class: 't-arrow' }, grp);
+    const t = mk('text', { class: 't-text', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, grp);
+    t.textContent = s.text;
+    const seg = (el, p, q) => {
+      el.setAttribute('x1', f(p.x)); el.setAttribute('y1', f(sy(p.y)));
+      el.setAttribute('x2', f(q.x)); el.setAttribute('y2', f(sy(q.y)));
+    };
+    const at = (P, v, k) => ({ x: P.x + v.x * k, y: P.y + v.y * k });
+
+    c.add((p) => {
+      const gap = PX.gap / p, over = PX.over / p, al = PX.arrow / p, ah = PX.arrowHalf / p;
+      const A2 = at(A, n, o), B2 = at(B, n, o);
+      // extension lines: start a small gap off the object, overshoot the dimension line
+      seg(ext1, at(A, n, sg * gap), at(A, n, o + sg * over));
+      seg(ext2, at(B, n, sg * gap), at(B, n, o + sg * over));
+      // arrowheads, tips on the dimension line
+      const a1 = [A2, { x: A2.x + u.x * al + n.x * ah, y: A2.y + u.y * al + n.y * ah }, { x: A2.x + u.x * al - n.x * ah, y: A2.y + u.y * al - n.y * ah }];
+      const a2 = [B2, { x: B2.x - u.x * al + n.x * ah, y: B2.y - u.y * al + n.y * ah }, { x: B2.x - u.x * al - n.x * ah, y: B2.y - u.y * al - n.y * ah }];
+      const flip = (q) => ({ x: q.x, y: sy(q.y) });
+      arr1.setAttribute('points', polyStr(a1.map(flip)));
+      arr2.setAttribute('points', polyStr(a2.map(flip)));
+      // text in a gap of the dimension line, if there is room
+      const textPx = String(s.text).length * PX.font * 0.6 + 6;
+      const M = { x: (A2.x + B2.x) / 2, y: (A2.y + B2.y) / 2 };
+      const fits = L * p > textPx + 2 * PX.arrow + 8;
+      const half = textPx / p / 2;
+      if (fits) {
+        seg(dl1, A2, { x: M.x - u.x * half, y: M.y - u.y * half });
+        seg(dl2, { x: M.x + u.x * half, y: M.y + u.y * half }, B2);
+        dl2.style.display = '';
+      } else {
+        seg(dl1, A2, B2);
+        dl2.style.display = 'none';
+      }
+      // text reads left to right, never upside down
+      let deg = Math.atan2(-u.y, u.x) / D;
+      if (deg > 90) deg -= 180;
+      else if (deg <= -90) deg += 180;
+      const T = fits ? M : at(M, n, sg * (PX.font * 1.1) / p);
+      t.setAttribute('x', f(T.x));
+      t.setAttribute('y', f(sy(T.y)));
+      t.setAttribute('transform', `rotate(${f(deg)} ${f(T.x)} ${f(sy(T.y))})`);
+      t.setAttribute('font-size', f(PX.font / p));
+    });
+  }
+
+  function drawAngle(c, s) {
+    const grp = mk('g', { class: 's-construction t-angle' }, c.g);
+    const arc = mk('path', { class: 't-anglearc' }, grp);
+    const t = mk('text', { class: 't-text', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, grp);
+    t.textContent = s.text;
+    const sweep = ((s.end - s.start) % 360 + 360) % 360;
+    if (sweep < 1e-9 || s.r <= 0) { grp.style.display = 'none'; return; }
+    c.add((p) => {
+      arc.setAttribute('d', arcD(s.cx, s.cy, s.r, s.start, sweep));
+      const mid = (s.start + sweep / 2) * D;
+      const R = s.r + (PX.font * 1.1) / p;
+      const x = s.cx + R * Math.cos(mid), y = s.cy + R * Math.sin(mid);
+      t.setAttribute('x', f(x));
+      t.setAttribute('y', f(sy(y)));
+      t.setAttribute('font-size', f(PX.font / p));
+    });
+  }
+
+  EG.createRenderer = function (svg) {
+    svg.classList.add('eg-sheet');
+    const defs = mk('defs', null, svg);
+    const root = mk('g', { class: 'root' }, svg);
+    let result = null, steps = [], dyn = [];
+    let view = { left: 0, top: 100, vw: 200 }; // world units: left edge, top edge, width
+    let W = 1, H = 1, ppu = 1, sized = false, drag = null;
+    let construction = true, labels = true;
+
+    const vh = () => (view.vw * H) / W;
+    function measure() {
+      const r = svg.getBoundingClientRect();
+      W = Math.max(1, r.width);
+      H = Math.max(1, r.height);
+      sized = r.width > 1;
+    }
+    // Printing: frame exactly the drawing and let preserveAspectRatio fit it to whatever paper is used.
+    let printing = false;
+    window.addEventListener('beforeprint', () => {
+      if (!result) return;
+      printing = true;
+      const b = result.bounds, m = 16;
+      const vw = b.maxX - b.minX + 2 * m, h = b.maxY - b.minY + 2 * m;
+      svg.setAttribute('viewBox', `${b.minX - m} ${-(b.maxY + m)} ${vw} ${h}`);
+      // px per mm on an A4 landscape sheet area (about 1000 x 640 px)
+      for (const fn of dyn) fn(Math.min(1000 / vw, 640 / h));
+    });
+    window.addEventListener('afterprint', () => {
+      printing = false;
+      if (result) refresh();
+    });
+
+    function refresh() {
+      if (printing) return;
+      measure();
+      const h = vh();
+      svg.setAttribute('viewBox', `${view.left} ${-view.top} ${view.vw} ${h}`);
+      ppu = W / view.vw;
+      for (const fn of dyn) fn(ppu);
+    }
+    function fit() {
+      if (!result) return;
+      measure();
+      const b = result.bounds;
+      const bw = b.maxX - b.minX, bh = b.maxY - b.minY;
+      const m = Math.max(bw, bh, 20) * 0.06 + 12;
+      const A = W / H;
+      const vw = Math.max(bw + 2 * m, (bh + 2 * m) * A);
+      const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
+      view = { vw, left: cx - vw / 2, top: cy + vw / A / 2 };
+      refresh();
+    }
+    function zoomAt(mx, my, factor) {
+      if (!result) return;
+      measure();
+      const wx = view.left + (mx / W) * view.vw;
+      const wy = view.top - (my / H) * vh();
+      const vw = Math.min(1e5, Math.max(0.2, view.vw / factor));
+      const k = vw / view.vw;
+      view.left = wx - (wx - view.left) * k;
+      view.top = wy + (view.top - wy) * k;
+      view.vw = vw;
+      refresh();
+    }
+
+    svg.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const r = svg.getBoundingClientRect();
+      zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015));
+    }, { passive: false });
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !result) return;
+      drag = { x: e.clientX, y: e.clientY };
+      svg.setPointerCapture(e.pointerId);
+      svg.classList.add('dragging');
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      drag = { x: e.clientX, y: e.clientY };
+      view.left -= dx / ppu;
+      view.top += dy / ppu;
+      refresh();
+    });
+    const endDrag = () => { drag = null; svg.classList.remove('dragging'); };
+    svg.addEventListener('pointerup', endDrag);
+    svg.addEventListener('pointercancel', endDrag);
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        if (!result) return;
+        if (sized) refresh(); else fit();
+      }).observe(svg);
+    }
+
+    function applyToggles() {
+      svg.classList.toggle('no-construction', !construction);
+      svg.classList.toggle('no-labels', !labels);
+    }
+
+    return {
+      load(res) {
+        result = res;
+        while (root.firstChild) root.removeChild(root.firstChild);
+        while (defs.firstChild) defs.removeChild(defs.firstChild);
+        dyn = [];
+        const add = (fn) => dyn.push(fn);
+        steps = res.steps.map((st, i) => {
+          const g = mk('g', { class: 'step', 'data-step': i }, root);
+          for (const s of st.shapes) {
+            try { drawShape({ g, defs, add }, s); } catch (e) { /* skip a bad shape */ }
+          }
+          return g;
+        });
+        applyToggles();
+        fit();
+        this.show(0);
+      },
+      show(i) {
+        steps.forEach((g, k) => {
+          g.classList.toggle('hidden', k > i);
+          g.classList.toggle('current', k === i);
+        });
+      },
+      showAll() {
+        steps.forEach((g) => g.classList.remove('hidden', 'current'));
+      },
+      fit,
+      zoom(factor) {
+        if (!result) return;
+        measure();
+        zoomAt(W / 2, H / 2, factor);
+      },
+      setConstruction(b) { construction = !!b; applyToggles(); },
+      setLabels(b) { labels = !!b; applyToggles(); },
+    };
+  };
+})();

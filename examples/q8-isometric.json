@@ -1,0 +1,612 @@
+{
+ "title": "Q8. Isometric projection of block, cylinder and pyramid",
+ "question": "A square pyramid rests centrally over a cylindrical block which rests centrally on a square block. Draw the isometric projection. Pyramid: base 25 mm, axis 40 mm. Cylinder: 50 mm diameter, 20 mm thick. Square block: 70 mm side, 15 mm thick.",
+ "given": [
+  "Square block 70 × 70 × 15",
+  "Cylinder Ø50 × 20",
+  "Square pyramid base 25, axis 40",
+  "Isometric projection: all lengths × 0.816 (use the isometric scale)"
+ ],
+ "isoScale": 0.816,
+ "steps": [
+  {
+   "title": "Start the square block",
+   "explain": "Mark the centre G of the bottom face. Draw the bottom square with its sides at 30° to the horizontal, using isometric lengths.",
+   "tool": "30° set square and isometric scale",
+   "do": [
+    {
+     "op": "point",
+     "id": "G",
+     "at": [
+      0,
+      0
+     ],
+     "label": ""
+    },
+    {
+     "op": "point",
+     "id": "BF",
+     "at": {
+      "from": "G",
+      "iso": [
+       -35,
+       -35,
+       0
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "point",
+     "id": "BR",
+     "at": {
+      "from": "G",
+      "iso": [
+       35,
+       -35,
+       0
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "point",
+     "id": "BK",
+     "at": {
+      "from": "G",
+      "iso": [
+       35,
+       35,
+       0
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "point",
+     "id": "BL",
+     "at": {
+      "from": "G",
+      "iso": [
+       -35,
+       35,
+       0
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "polyline",
+     "points": [
+      "BF",
+      "BR",
+      "BK",
+      "BL"
+     ],
+     "closed": true
+    },
+    {
+     "op": "dimension",
+     "from": "BF",
+     "to": "BR",
+     "offset": -10,
+     "text": "70"
+    },
+    {
+     "op": "dimension",
+     "from": "BL",
+     "to": "BF",
+     "offset": -10,
+     "text": "70"
+    }
+   ]
+  },
+  {
+   "title": "Raise the block by 15 mm",
+   "explain": "Draw verticals of 15 mm (isometric) at each corner and join the top square.",
+   "tool": "30° set square",
+   "do": [
+    {
+     "op": "point",
+     "id": "TF",
+     "at": {
+      "from": "G",
+      "iso": [
+       -35,
+       -35,
+       15
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "point",
+     "id": "TR",
+     "at": {
+      "from": "G",
+      "iso": [
+       35,
+       -35,
+       15
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "point",
+     "id": "TK",
+     "at": {
+      "from": "G",
+      "iso": [
+       35,
+       35,
+       15
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "point",
+     "id": "TL",
+     "at": {
+      "from": "G",
+      "iso": [
+       -35,
+       35,
+       15
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "polyline",
+     "points": [
+      "TF",
+      "TR",
+      "TK",
+      "TL"
+     ],
+     "closed": true
+    },
+    {
+     "op": "line",
+     "from": "BF",
+     "to": "TF"
+    },
+    {
+     "op": "line",
+     "from": "BR",
+     "to": "TR"
+    },
+    {
+     "op": "line",
+     "from": "BL",
+     "to": "TL"
+    },
+    {
+     "op": "line",
+     "from": "BK",
+     "to": "TK"
+    },
+    {
+     "op": "dimension",
+     "from": "BR",
+     "to": "TR",
+     "offset": -10,
+     "text": "15"
+    }
+   ]
+  },
+  {
+   "title": "Cylinder bottom face",
+   "explain": "Find the centre of the top face. A circle on a horizontal face appears as an ellipse: draw it by the four-centre method in an isometric square of side 50.",
+   "tool": "Compass",
+   "do": [
+    {
+     "op": "point",
+     "id": "M",
+     "at": {
+      "from": "G",
+      "iso": [
+       0,
+       0,
+       15
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "polyline",
+     "points": [
+      {
+       "from": "G",
+       "iso": [
+        -25,
+        -25,
+        15
+       ]
+      },
+      {
+       "from": "G",
+       "iso": [
+        25,
+        -25,
+        15
+       ]
+      },
+      {
+       "from": "G",
+       "iso": [
+        25,
+        25,
+        15
+       ]
+      },
+      {
+       "from": "G",
+       "iso": [
+        -25,
+        25,
+        15
+       ]
+      }
+     ],
+     "closed": true
+    },
+    {
+     "op": "isocircle",
+     "center": "M",
+     "radius": 25,
+     "plane": "top",
+     "style": "construction"
+    }
+   ]
+  },
+  {
+   "title": "Cylinder top face",
+   "explain": "Move the centre up 20 mm and draw the same ellipse again.",
+   "tool": "Compass",
+   "do": [
+    {
+     "op": "point",
+     "id": "N",
+     "at": {
+      "from": "G",
+      "iso": [
+       0,
+       0,
+       35
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "line",
+     "from": "M",
+     "to": "N",
+     "style": "axis"
+    },
+    {
+     "op": "isocircle",
+     "center": "N",
+     "radius": 25,
+     "plane": "top",
+     "style": "construction"
+    },
+    {
+     "op": "dimension",
+     "from": {
+      "from": "G",
+      "iso": [
+       17.67766952966369,
+       -17.67766952966369,
+       15
+      ]
+     },
+     "to": {
+      "from": "G",
+      "iso": [
+       17.67766952966369,
+       -17.67766952966369,
+       35
+      ]
+     },
+     "offset": -12,
+     "text": "20"
+    }
+   ]
+  },
+  {
+   "title": "Pyramid base and apex",
+   "explain": "On the top of the cylinder draw the isometric square of side 25 about N. Set the apex 40 mm above N.",
+   "tool": "30° set square",
+   "do": [
+    {
+     "op": "point",
+     "id": "PF",
+     "at": {
+      "from": "G",
+      "iso": [
+       -12.5,
+       -12.5,
+       35
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "point",
+     "id": "PR",
+     "at": {
+      "from": "G",
+      "iso": [
+       12.5,
+       -12.5,
+       35
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "point",
+     "id": "PK",
+     "at": {
+      "from": "G",
+      "iso": [
+       12.5,
+       12.5,
+       35
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "point",
+     "id": "PL",
+     "at": {
+      "from": "G",
+      "iso": [
+       -12.5,
+       12.5,
+       35
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "polyline",
+     "points": [
+      "PF",
+      "PR",
+      "PK",
+      "PL"
+     ],
+     "closed": true
+    },
+    {
+     "op": "point",
+     "id": "V",
+     "at": {
+      "from": "G",
+      "iso": [
+       0,
+       0,
+       75
+      ]
+     },
+     "label": ""
+    },
+    {
+     "op": "line",
+     "from": "N",
+     "to": "V",
+     "style": "axis"
+    },
+    {
+     "op": "dimension",
+     "from": "N",
+     "to": "V",
+     "offset": -30,
+     "text": "40"
+    }
+   ]
+  },
+  {
+   "title": "Darken the visible edges of the block",
+   "explain": "Draw only what can be seen. The back corner of the top face is hidden behind the cylinder, so stop those two edges where they disappear.",
+   "tool": "HB pencil",
+   "do": [
+    {
+     "op": "polyline",
+     "points": [
+      "TL",
+      "BL",
+      "BF",
+      "BR",
+      "TR"
+     ],
+     "closed": false,
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "BF",
+     "to": "TF",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "TL",
+     "to": "TF",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "TF",
+     "to": "TR",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "TL",
+     "to": {
+      "from": "G",
+      "iso": [
+       -0.4,
+       35,
+       15
+      ]
+     },
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "TR",
+     "to": {
+      "from": "G",
+      "iso": [
+       35,
+       -0.4,
+       15
+      ]
+     },
+     "style": "outline"
+    }
+   ]
+  },
+  {
+   "title": "Darken the cylinder",
+   "explain": "Draw the front half of the bottom ellipse, the two vertical tangent lines, and the top ellipse except the part hidden by the pyramid.",
+   "tool": "French curve or compass",
+   "do": [
+    {
+     "op": "isocircle",
+     "center": "M",
+     "radius": 25,
+     "plane": "top",
+     "style": "outline",
+     "start": 135,
+     "end": 315
+    },
+    {
+     "op": "line",
+     "from": {
+      "from": "G",
+      "iso": [
+       -17.67766952966369,
+       17.67766952966369,
+       15
+      ]
+     },
+     "to": {
+      "from": "G",
+      "iso": [
+       -17.67766952966369,
+       17.67766952966369,
+       35
+      ]
+     },
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": {
+      "from": "G",
+      "iso": [
+       17.67766952966369,
+       -17.67766952966369,
+       15
+      ]
+     },
+     "to": {
+      "from": "G",
+      "iso": [
+       17.67766952966369,
+       -17.67766952966369,
+       35
+      ]
+     },
+     "style": "outline"
+    },
+    {
+     "op": "isocircle",
+     "center": "N",
+     "radius": 25,
+     "plane": "top",
+     "style": "outline",
+     "start": 70.1,
+     "end": 19.9
+    }
+   ]
+  },
+  {
+   "title": "Darken the pyramid",
+   "explain": "Join the apex to the three visible base corners and darken the two front base edges.",
+   "tool": "HB pencil",
+   "do": [
+    {
+     "op": "line",
+     "from": "V",
+     "to": "PL",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "V",
+     "to": "PF",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "V",
+     "to": "PR",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "PL",
+     "to": "PF",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "PF",
+     "to": "PR",
+     "style": "outline"
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "label": "Block side (70 × 0.816)",
+   "distance": [
+    "BF",
+    "BR"
+   ],
+   "equals": 57.12
+  },
+  {
+   "label": "Block thickness (15 × 0.816)",
+   "distance": [
+    "BF",
+    "TF"
+   ],
+   "equals": 12.24
+  },
+  {
+   "label": "Pyramid axis (40 × 0.816)",
+   "distance": [
+    "N",
+    "V"
+   ],
+   "equals": 32.64
+  }
+ ],
+ "answers": [
+  {
+   "label": "Total height (true)",
+   "text": "15 + 20 + 40 = 75 mm"
+  }
+ ]
+}

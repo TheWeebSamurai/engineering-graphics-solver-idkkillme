@@ -1,0 +1,893 @@
+{
+ "title": "Q6. Section and development of a square pyramid",
+ "question": "A square pyramid, base 40 mm side and axis 70 mm, has its base on HP with all base edges equally inclined to VP. It is cut by a section plane perpendicular to VP, inclined 45° to HP and bisecting the axis. Draw the sectional top view and the development of the remaining solid.",
+ "given": [
+  "Base side = 40 mm, axis = 70 mm",
+  "Base on HP, base edges at 45° to VP",
+  "Section plane ⟂ VP, 45° to HP, through the mid-point of the axis",
+  "Plane taken as rising towards the right"
+ ],
+ "steps": [
+  {
+   "title": "Top view of the pyramid",
+   "explain": "All base edges are equally inclined to VP, so draw the square with its sides at 45° to XY. Its diagonals are the slant edges and they meet at o.",
+   "tool": "45° set square",
+   "do": [
+    {
+     "op": "xy",
+     "x1": -50,
+     "x2": 205
+    },
+    {
+     "op": "point",
+     "id": "o",
+     "at": [
+      0,
+      -50
+     ]
+    },
+    {
+     "op": "point",
+     "id": "a",
+     "at": {
+      "from": "o",
+      "angle": 180,
+      "length": 28.284
+     }
+    },
+    {
+     "op": "point",
+     "id": "b",
+     "at": {
+      "from": "o",
+      "angle": 270,
+      "length": 28.284
+     }
+    },
+    {
+     "op": "point",
+     "id": "c",
+     "at": {
+      "from": "o",
+      "angle": 0,
+      "length": 28.284
+     }
+    },
+    {
+     "op": "point",
+     "id": "d",
+     "at": {
+      "from": "o",
+      "angle": 90,
+      "length": 28.284
+     }
+    },
+    {
+     "op": "polyline",
+     "points": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "closed": true
+    },
+    {
+     "op": "line",
+     "from": "a",
+     "to": "c"
+    },
+    {
+     "op": "line",
+     "from": "b",
+     "to": "d"
+    },
+    {
+     "op": "dimension",
+     "from": "a",
+     "to": "b",
+     "offset": -8,
+     "text": "40"
+    }
+   ]
+  },
+  {
+   "title": "Front view of the pyramid",
+   "explain": "Project the corners up to XY. Mark the apex o′ 70 mm above XY and join it to the base corners.",
+   "tool": "Mini-drafter",
+   "do": [
+    {
+     "op": "point",
+     "id": "a'",
+     "at": {
+      "x": "a",
+      "y": 0
+     },
+     "label": "a′"
+    },
+    {
+     "op": "point",
+     "id": "b'",
+     "at": {
+      "x": "b",
+      "y": 0
+     },
+     "label": "b′ d′"
+    },
+    {
+     "op": "point",
+     "id": "c'",
+     "at": {
+      "x": "c",
+      "y": 0
+     },
+     "label": "c′"
+    },
+    {
+     "op": "point",
+     "id": "o'",
+     "at": [
+      0,
+      70
+     ],
+     "label": "o′"
+    },
+    {
+     "op": "line",
+     "from": "a",
+     "to": "a'",
+     "style": "projector"
+    },
+    {
+     "op": "line",
+     "from": "c",
+     "to": "c'",
+     "style": "projector"
+    },
+    {
+     "op": "line",
+     "from": "o",
+     "to": "o'",
+     "style": "projector"
+    },
+    {
+     "op": "line",
+     "from": "o'",
+     "to": "a'"
+    },
+    {
+     "op": "line",
+     "from": "o'",
+     "to": "b'"
+    },
+    {
+     "op": "line",
+     "from": "o'",
+     "to": "c'"
+    },
+    {
+     "op": "line",
+     "from": "a'",
+     "to": "c'",
+     "style": "outline"
+    },
+    {
+     "op": "dimension",
+     "from": "c'",
+     "to": {
+      "x": "c'",
+      "y": "o'"
+     },
+     "offset": -8,
+     "text": "70"
+    }
+   ]
+  },
+  {
+   "title": "Draw the cutting plane",
+   "explain": "The plane is seen as a line in the front view. Draw it at 45° to XY through the mid-point of the axis. Name the points where it cuts the slant edges p′, q′, r′, s′.",
+   "tool": "45° set square",
+   "do": [
+    {
+     "op": "point",
+     "id": "m",
+     "at": [
+      0,
+      35
+     ],
+     "label": ""
+    },
+    {
+     "op": "line",
+     "from": {
+      "from": "m",
+      "angle": 225,
+      "length": 45
+     },
+     "to": {
+      "from": "m",
+      "angle": 45,
+      "length": 28
+     },
+     "style": "section"
+    },
+    {
+     "op": "point",
+     "id": "p'",
+     "at": {
+      "intersect": [
+       {
+        "ray": "m",
+        "angle": 45
+       },
+       {
+        "line": [
+         "o'",
+         "a'"
+        ]
+       }
+      ]
+     },
+     "label": "p′"
+    },
+    {
+     "op": "point",
+     "id": "q'",
+     "at": "m",
+     "label": "q′ s′"
+    },
+    {
+     "op": "point",
+     "id": "r'",
+     "at": {
+      "intersect": [
+       {
+        "ray": "m",
+        "angle": 45
+       },
+       {
+        "line": [
+         "o'",
+         "c'"
+        ]
+       }
+      ]
+     },
+     "label": "r′"
+    },
+    {
+     "op": "angle",
+     "vertex": "p'",
+     "from": {
+      "from": "p'",
+      "dx": 20
+     },
+     "to": "r'",
+     "radius": 10,
+     "text": "45°"
+    }
+   ]
+  },
+  {
+   "title": "Project p′ and r′ to the top view",
+   "explain": "p′ is on edge oa and r′ is on edge oc, so drop projectors to those edges to get p and r.",
+   "tool": "Set square",
+   "do": [
+    {
+     "op": "point",
+     "id": "p",
+     "at": {
+      "x": "p'",
+      "y": "o"
+     }
+    },
+    {
+     "op": "point",
+     "id": "r",
+     "at": {
+      "x": "r'",
+      "y": "o"
+     }
+    },
+    {
+     "op": "line",
+     "from": "p'",
+     "to": "p",
+     "style": "projector"
+    },
+    {
+     "op": "line",
+     "from": "r'",
+     "to": "r",
+     "style": "projector"
+    }
+   ]
+  },
+  {
+   "title": "Find q and s",
+   "explain": "Edges ob and od are vertical in the top view, so a projector cannot locate q. Draw a horizontal from q′ to o′c′, project it down to oc, then swing it about o onto ob and od.",
+   "tool": "Compass",
+   "do": [
+    {
+     "op": "point",
+     "id": "q1'",
+     "at": {
+      "intersect": [
+       {
+        "line": [
+         "o'",
+         "c'"
+        ]
+       },
+       {
+        "horizontal": "q'"
+       }
+      ]
+     },
+     "label": "q1′"
+    },
+    {
+     "op": "line",
+     "from": "q'",
+     "to": "q1'",
+     "style": "projector"
+    },
+    {
+     "op": "point",
+     "id": "q1",
+     "at": {
+      "x": "q1'",
+      "y": "o"
+     }
+    },
+    {
+     "op": "line",
+     "from": "q1'",
+     "to": "q1",
+     "style": "projector"
+    },
+    {
+     "op": "point",
+     "id": "q",
+     "at": {
+      "rotate": "q1",
+      "about": "o",
+      "angle": -90
+     }
+    },
+    {
+     "op": "point",
+     "id": "s",
+     "at": {
+      "rotate": "q1",
+      "about": "o",
+      "angle": 90
+     }
+    },
+    {
+     "op": "arc",
+     "center": "o",
+     "from": "q",
+     "to": "s"
+    }
+   ]
+  },
+  {
+   "title": "Complete the sectional top view",
+   "explain": "Join p, q, r, s and hatch the cut surface at 45°. Darken the base and the parts of the slant edges that remain.",
+   "tool": "HB pencil",
+   "do": [
+    {
+     "op": "hatch",
+     "points": [
+      "p",
+      "q",
+      "r",
+      "s"
+     ]
+    },
+    {
+     "op": "polyline",
+     "points": [
+      "p",
+      "q",
+      "r",
+      "s"
+     ],
+     "closed": true,
+     "style": "outline"
+    },
+    {
+     "op": "polyline",
+     "points": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "closed": true,
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "a",
+     "to": "p",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "b",
+     "to": "q",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "c",
+     "to": "r",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "d",
+     "to": "s",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "a'",
+     "to": "p'",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "b'",
+     "to": "q'",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "c'",
+     "to": "r'",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "p'",
+     "to": "r'",
+     "style": "outline"
+    }
+   ]
+  },
+  {
+   "title": "Find true lengths of the cut edges",
+   "explain": "o′c′ is parallel to VP, so it shows the true slant length. Carry p′ and q′ horizontally onto o′c′; distances from o′ along this line are true lengths.",
+   "tool": "Mini-drafter",
+   "do": [
+    {
+     "op": "point",
+     "id": "p1'",
+     "at": {
+      "intersect": [
+       {
+        "line": [
+         "o'",
+         "c'"
+        ]
+       },
+       {
+        "horizontal": "p'"
+       }
+      ]
+     },
+     "label": "p1′"
+    },
+    {
+     "op": "line",
+     "from": "p'",
+     "to": "p1'",
+     "style": "projector"
+    }
+   ]
+  },
+  {
+   "title": "Draw the development arc",
+   "explain": "With any point O as centre and radius equal to the true slant length o′c′, draw an arc.",
+   "tool": "Compass",
+   "do": [
+    {
+     "op": "point",
+     "id": "O",
+     "at": [
+      130,
+      80
+     ]
+    },
+    {
+     "op": "arc",
+     "center": "O",
+     "radius": {
+      "distance": [
+       "o'",
+       "c'"
+      ]
+     },
+     "start": 205,
+     "end": 335
+    }
+   ]
+  },
+  {
+   "title": "Step off the four base edges",
+   "explain": "Set the compass to 40 mm and step off A, B, C, D and A again along the arc. Join them to each other and to O.",
+   "tool": "Compass",
+   "do": [
+    {
+     "op": "point",
+     "id": "A",
+     "at": {
+      "from": "O",
+      "angle": 208.54,
+      "length": {
+       "distance": [
+        "o'",
+        "c'"
+       ]
+      }
+     }
+    },
+    {
+     "op": "point",
+     "id": "B",
+     "at": {
+      "intersect": [
+       {
+        "circle": "O",
+        "radius": {
+         "distance": [
+          "o'",
+          "c'"
+         ]
+        }
+       },
+       {
+        "circle": "A",
+        "radius": 40
+       }
+      ],
+      "pick": "right"
+     }
+    },
+    {
+     "op": "point",
+     "id": "C",
+     "at": {
+      "intersect": [
+       {
+        "circle": "O",
+        "radius": {
+         "distance": [
+          "o'",
+          "c'"
+         ]
+        }
+       },
+       {
+        "circle": "B",
+        "radius": 40
+       }
+      ],
+      "pick": "right"
+     }
+    },
+    {
+     "op": "point",
+     "id": "D",
+     "at": {
+      "intersect": [
+       {
+        "circle": "O",
+        "radius": {
+         "distance": [
+          "o'",
+          "c'"
+         ]
+        }
+       },
+       {
+        "circle": "C",
+        "radius": 40
+       }
+      ],
+      "pick": "right"
+     }
+    },
+    {
+     "op": "point",
+     "id": "A1",
+     "at": {
+      "intersect": [
+       {
+        "circle": "O",
+        "radius": {
+         "distance": [
+          "o'",
+          "c'"
+         ]
+        }
+       },
+       {
+        "circle": "D",
+        "radius": 40
+       }
+      ],
+      "pick": "right"
+     },
+     "label": "A"
+    },
+    {
+     "op": "polyline",
+     "points": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "A1"
+     ],
+     "closed": false
+    },
+    {
+     "op": "line",
+     "from": "O",
+     "to": "A"
+    },
+    {
+     "op": "line",
+     "from": "O",
+     "to": "B"
+    },
+    {
+     "op": "line",
+     "from": "O",
+     "to": "C"
+    },
+    {
+     "op": "line",
+     "from": "O",
+     "to": "D"
+    },
+    {
+     "op": "line",
+     "from": "O",
+     "to": "A1"
+    }
+   ]
+  },
+  {
+   "title": "Transfer the section points",
+   "explain": "Mark OP = o′p1′ on OA, OQ = o′q1′ on OB, OR = o′r′ on OC and OS = o′q1′ on OD. Repeat OP on the last edge.",
+   "tool": "Divider",
+   "do": [
+    {
+     "op": "point",
+     "id": "P",
+     "at": {
+      "along": [
+       "O",
+       "A"
+      ],
+      "distance": {
+       "distance": [
+        "o'",
+        "p1'"
+       ]
+      }
+     }
+    },
+    {
+     "op": "point",
+     "id": "Q",
+     "at": {
+      "along": [
+       "O",
+       "B"
+      ],
+      "distance": {
+       "distance": [
+        "o'",
+        "q1'"
+       ]
+      }
+     }
+    },
+    {
+     "op": "point",
+     "id": "Rr",
+     "at": {
+      "along": [
+       "O",
+       "C"
+      ],
+      "distance": {
+       "distance": [
+        "o'",
+        "r'"
+       ]
+      }
+     },
+     "label": "R"
+    },
+    {
+     "op": "point",
+     "id": "S",
+     "at": {
+      "along": [
+       "O",
+       "D"
+      ],
+      "distance": {
+       "distance": [
+        "o'",
+        "q1'"
+       ]
+      }
+     }
+    },
+    {
+     "op": "point",
+     "id": "P1",
+     "at": {
+      "along": [
+       "O",
+       "A1"
+      ],
+      "distance": {
+       "distance": [
+        "o'",
+        "p1'"
+       ]
+      }
+     },
+     "label": "P"
+    }
+   ]
+  },
+  {
+   "title": "Darken the development",
+   "explain": "Join the section points with straight lines and darken the outline of the remaining lateral surface.",
+   "tool": "HB pencil",
+   "do": [
+    {
+     "op": "polyline",
+     "points": [
+      "P",
+      "Q",
+      "Rr",
+      "S",
+      "P1"
+     ],
+     "closed": false,
+     "style": "outline"
+    },
+    {
+     "op": "polyline",
+     "points": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "A1"
+     ],
+     "closed": false,
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "P",
+     "to": "A",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "Q",
+     "to": "B",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "Rr",
+     "to": "C",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "S",
+     "to": "D",
+     "style": "outline"
+    },
+    {
+     "op": "line",
+     "from": "P1",
+     "to": "A1",
+     "style": "outline"
+    },
+    {
+     "op": "text",
+     "at": {
+      "x": "O",
+      "y": -12
+     },
+     "text": "Development of lateral surface"
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "label": "Base side",
+   "distance": [
+    "a",
+    "b"
+   ],
+   "equals": 40
+  },
+  {
+   "label": "Axis height",
+   "height": "o'",
+   "equals": 70
+  },
+  {
+   "label": "Section plane angle",
+   "angle": [
+    "p'",
+    "r'"
+   ],
+   "equals": 45
+  },
+  {
+   "label": "True slant edge",
+   "distance": [
+    "O",
+    "A"
+   ],
+   "equals": 75.5
+  },
+  {
+   "label": "Developed base edge",
+   "distance": [
+    "D",
+    "A1"
+   ],
+   "equals": 40
+  }
+ ],
+ "answers": [
+  {
+   "label": "True slant edge length",
+   "distance": [
+    "o'",
+    "c'"
+   ]
+  },
+  {
+   "label": "OP",
+   "distance": [
+    "O",
+    "P"
+   ]
+  },
+  {
+   "label": "OQ = OS",
+   "distance": [
+    "O",
+    "Q"
+   ]
+  },
+  {
+   "label": "OR",
+   "distance": [
+    "O",
+    "Rr"
+   ]
+  }
+ ]
+}

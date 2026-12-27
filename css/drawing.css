@@ -1,0 +1,67 @@
+/* Drawing sheet: black ink on white, current step in one accent colour. */
+.eg-sheet {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  color: #161616;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+.eg-sheet.dragging { cursor: grabbing; }
+
+/* every stroke keeps its on-screen width at any zoom */
+.eg-sheet * {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.eg-sheet text {
+  fill: currentColor;
+  stroke: none;
+  font-family: inherit;
+}
+.eg-sheet .t-point { fill: currentColor; stroke: none; }
+.eg-sheet .t-arrow { fill: currentColor; stroke: none; }
+.eg-sheet .t-label { font-style: italic; }
+.eg-sheet .t-axislbl { font-weight: 600; }
+
+/* steps: current step in accent, hidden steps removed */
+.eg-sheet .step { color: #161616; }
+.eg-sheet .step.current { color: #1f6feb; }
+.eg-sheet .step.hidden { display: none; }
+
+/* line styles, widths in screen px */
+.eg-sheet .s-outline { stroke-width: 2; }
+.eg-sheet .s-hidden { stroke-width: 1.2; stroke-dasharray: 7 4; }
+.eg-sheet .s-construction { stroke-width: 0.9; }
+.eg-sheet .s-projector { stroke-width: 0.8; }
+.eg-sheet .s-locus { stroke-width: 1; stroke-dasharray: 12 3 2 3; }
+.eg-sheet .s-axis { stroke-width: 1; stroke-dasharray: 16 4 3 4; }
+.eg-sheet .s-section { stroke-width: 2.4; stroke-dasharray: 14 4 2 4; }
+
+/* dimensions and angles: thin, always solid, text is never dashed */
+.eg-sheet .t-dim,
+.eg-sheet .t-angle { stroke-width: 0.7; stroke-dasharray: none; }
+.eg-sheet .t-dim text,
+.eg-sheet .t-angle text { font-style: normal; }
+
+/* hatching: thin solid lines inside a clipped region */
+.eg-sheet .t-hatch { stroke-width: 0.7; stroke-dasharray: none; }
+
+/* toggles */
+.eg-sheet.no-labels .t-label { display: none; }
+.eg-sheet.no-construction .s-construction:not(.t-dim):not(.t-angle):not(.t-point),
+.eg-sheet.no-construction .s-projector:not(.t-dim):not(.t-angle):not(.t-point),
+.eg-sheet.no-construction .s-locus:not(.t-dim):not(.t-angle):not(.t-point) {
+  display: none;
+}
+
+@media print {
+  .eg-sheet { cursor: default; }
+  .eg-sheet .step.current { color: #000; }
+}

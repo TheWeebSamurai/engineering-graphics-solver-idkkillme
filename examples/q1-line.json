@@ -1,0 +1,389 @@
+{
+ "title": "Q1. Projections of line AB inclined to both planes",
+ "question": "A line AB, 100 mm long, is inclined 45° to VP and 30° to HP. One end is 30 mm above HP and in the VP. Draw the projections, measure the front view and top view, and determine the inclinations.",
+ "given": [
+  "True length AB = 100 mm",
+  "θ (with HP) = 30°",
+  "φ (with VP) = 45°",
+  "A is 30 mm above HP and in VP (end B taken in the first quadrant)"
+ ],
+ "steps": [
+  {
+   "title": "Draw the XY line and mark end A",
+   "explain": "A is 30 mm above HP, so its front view a′ is 30 mm above XY. A is in the VP, so its top view a lies on XY. Both are on the same projector.",
+   "tool": "Mini-drafter and scale",
+   "do": [
+    {
+     "op": "xy",
+     "x1": -25,
+     "x2": 125
+    },
+    {
+     "op": "point",
+     "id": "a'",
+     "at": [
+      0,
+      30
+     ],
+     "label": "a′"
+    },
+    {
+     "op": "point",
+     "id": "a",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "op": "line",
+     "from": "a",
+     "to": "a'",
+     "style": "projector"
+    },
+    {
+     "op": "dimension",
+     "from": "a",
+     "to": "a'",
+     "offset": 10,
+     "text": "30"
+    }
+   ]
+  },
+  {
+   "title": "Assume AB is parallel to VP",
+   "explain": "The front view now shows the true length at the true inclination θ. From a′ draw 100 mm at 30° to XY and call the end b1′.",
+   "tool": "Protractor",
+   "do": [
+    {
+     "op": "point",
+     "id": "b1'",
+     "at": {
+      "from": "a'",
+      "angle": 30,
+      "length": 100
+     },
+     "label": "b1′"
+    },
+    {
+     "op": "line",
+     "from": "a'",
+     "to": "b1'"
+    },
+    {
+     "op": "angle",
+     "vertex": "a'",
+     "from": {
+      "from": "a'",
+      "dx": 40
+     },
+     "to": "b1'",
+     "radius": 22,
+     "text": "θ = 30°"
+    }
+   ]
+  },
+  {
+   "title": "Project b1′ to get the top view length",
+   "explain": "Drop a projector from b1′ to meet the horizontal through a at b1. The length ab1 is the length of the final top view.",
+   "tool": "Set square",
+   "do": [
+    {
+     "op": "point",
+     "id": "b1",
+     "at": {
+      "x": "b1'",
+      "y": "a"
+     }
+    },
+    {
+     "op": "line",
+     "from": "b1'",
+     "to": "b1",
+     "style": "projector"
+    },
+    {
+     "op": "line",
+     "from": "a",
+     "to": "b1"
+    }
+   ]
+  },
+  {
+   "title": "Assume AB is parallel to HP",
+   "explain": "Now the top view shows the true length at the true inclination φ. From a draw 100 mm at 45° below XY and call the end b2.",
+   "tool": "45° set square",
+   "do": [
+    {
+     "op": "point",
+     "id": "b2",
+     "at": {
+      "from": "a",
+      "angle": -45,
+      "length": 100
+     }
+    },
+    {
+     "op": "line",
+     "from": "a",
+     "to": "b2"
+    },
+    {
+     "op": "angle",
+     "vertex": "a",
+     "from": "b2",
+     "to": "b1",
+     "radius": 18,
+     "text": "φ = 45°"
+    }
+   ]
+  },
+  {
+   "title": "Project b2 to get the front view length",
+   "explain": "Project b2 up to meet the horizontal through a′ at b2′. The length a′b2′ is the length of the final front view.",
+   "tool": "Set square",
+   "do": [
+    {
+     "op": "point",
+     "id": "b2'",
+     "at": {
+      "x": "b2",
+      "y": "a'"
+     },
+     "label": "b2′"
+    },
+    {
+     "op": "line",
+     "from": "b2",
+     "to": "b2'",
+     "style": "projector"
+    },
+    {
+     "op": "line",
+     "from": "a'",
+     "to": "b2'"
+    }
+   ]
+  },
+  {
+   "title": "Draw the locus lines",
+   "explain": "B stays at the same height above HP, so b′ lies on the horizontal through b1′. It stays the same distance from VP, so b lies on the horizontal through b2.",
+   "tool": "Mini-drafter",
+   "do": [
+    {
+     "op": "line",
+     "from": {
+      "x": -10,
+      "y": "b1'"
+     },
+     "to": {
+      "x": 110,
+      "y": "b1'"
+     },
+     "style": "locus"
+    },
+    {
+     "op": "line",
+     "from": {
+      "x": -10,
+      "y": "b2"
+     },
+     "to": {
+      "x": 110,
+      "y": "b2"
+     },
+     "style": "locus"
+    }
+   ]
+  },
+  {
+   "title": "Swing the front view length to get b′",
+   "explain": "With centre a′ and radius a′b2′, cut the locus of b′. Join a′b′: this is the final front view.",
+   "tool": "Compass",
+   "do": [
+    {
+     "op": "point",
+     "id": "b'",
+     "at": {
+      "intersect": [
+       {
+        "circle": "a'",
+        "through": "b2'"
+       },
+       {
+        "horizontal": "b1'"
+       }
+      ],
+      "pick": "right"
+     },
+     "label": "b′"
+    },
+    {
+     "op": "arc",
+     "center": "a'",
+     "from": "b2'",
+     "to": "b'"
+    },
+    {
+     "op": "line",
+     "from": "a'",
+     "to": "b'",
+     "style": "outline"
+    }
+   ]
+  },
+  {
+   "title": "Swing the top view length to get b",
+   "explain": "With centre a and radius ab1, cut the locus of b. Join ab: this is the final top view.",
+   "tool": "Compass",
+   "do": [
+    {
+     "op": "point",
+     "id": "b",
+     "at": {
+      "intersect": [
+       {
+        "circle": "a",
+        "through": "b1"
+       },
+       {
+        "horizontal": "b2"
+       }
+      ],
+      "pick": "right"
+     }
+    },
+    {
+     "op": "arc",
+     "center": "a",
+     "from": "b1",
+     "to": "b",
+     "cw": true
+    },
+    {
+     "op": "line",
+     "from": "a",
+     "to": "b",
+     "style": "outline"
+    }
+   ]
+  },
+  {
+   "title": "Check the projector and measure",
+   "explain": "b′ and b must fall on one vertical projector; this confirms the construction. Measure the two views and their angles with XY.",
+   "tool": "Scale and protractor",
+   "do": [
+    {
+     "op": "line",
+     "from": "b'",
+     "to": "b",
+     "style": "projector"
+    },
+    {
+     "op": "dimension",
+     "from": "a'",
+     "to": "b'",
+     "offset": 7
+    },
+    {
+     "op": "dimension",
+     "from": "a",
+     "to": "b",
+     "offset": -7
+    },
+    {
+     "op": "angle",
+     "vertex": "a'",
+     "from": {
+      "from": "a'",
+      "dx": 40
+     },
+     "to": "b'",
+     "radius": 46,
+     "text": "α = 45°"
+    },
+    {
+     "op": "angle",
+     "vertex": "a",
+     "from": "b",
+     "to": "b1",
+     "radius": 46,
+     "text": "β = 54.7°"
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "label": "True length in front view position",
+   "distance": [
+    "a'",
+    "b1'"
+   ],
+   "equals": 100
+  },
+  {
+   "label": "True inclination with HP",
+   "angle": [
+    "a'",
+    "b1'"
+   ],
+   "equals": 30
+  },
+  {
+   "label": "True inclination with VP",
+   "angle": [
+    "a",
+    "b2"
+   ],
+   "equals": 45
+  },
+  {
+   "label": "b′ and b on one projector (top view length)",
+   "distance": [
+    "a",
+    "b"
+   ],
+   "equals": 86.6
+  },
+  {
+   "label": "A above HP",
+   "height": "a'",
+   "equals": 30
+  }
+ ],
+ "answers": [
+  {
+   "label": "Front view length a′b′",
+   "distance": [
+    "a'",
+    "b'"
+   ]
+  },
+  {
+   "label": "Top view length ab",
+   "distance": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "label": "Apparent inclination α (front view)",
+   "angle": [
+    "a'",
+    "b'"
+   ]
+  },
+  {
+   "label": "Apparent inclination β (top view)",
+   "angle": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "label": "True inclinations",
+   "text": "30° with HP, 45° with VP"
+  }
+ ]
+}
