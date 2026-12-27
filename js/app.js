@@ -200,11 +200,16 @@ window.EG = window.EG || {};
     highlightList();
   }
 
-  function goTo(i) {
+  function animDuration() {
+    return Math.round(speedMs() * 0.8);
+  }
+
+  function goTo(i, animate) {
     if (!result) return;
     const n = result.steps.length;
     current = Math.max(0, Math.min(n - 1, i));
-    r.show(current);
+    if (animate) r.show(current, { animate: true, duration: animDuration() });
+    else r.show(current);
     updateStepPanel();
   }
 
@@ -230,7 +235,7 @@ window.EG = window.EG || {};
         stopPlay();
         return;
       }
-      goTo(current + 1);
+      goTo(current + 1, true);
       tick();
     }, speedMs());
   }
@@ -242,7 +247,7 @@ window.EG = window.EG || {};
 
   function startPlay() {
     if (!result || playing) return;
-    if (current < 0 || current >= result.steps.length - 1) goTo(0);
+    if (current < 0 || current >= result.steps.length - 1) goTo(0, true);
     playing = true;
     setPlayButton();
     tick();
@@ -253,7 +258,12 @@ window.EG = window.EG || {};
     else startPlay();
   }
 
-  function next() { stopPlay(); goTo(current < 0 ? 0 : current + 1); }
+  // Animate only a forward move of exactly one step; from "All" the jump to step 0 is instant
+  function next() {
+    stopPlay();
+    if (result && current >= 0 && current < result.steps.length - 1) goTo(current + 1, true);
+    else goTo(current < 0 ? 0 : current + 1);
+  }
   function prev() { stopPlay(); goTo(current < 0 ? 0 : current - 1); }
   function first() { stopPlay(); goTo(0); }
 
@@ -273,6 +283,7 @@ window.EG = window.EG || {};
     result = res;
     r.load(res);
     applyToggles();
+    r.show(0, { animate: true, duration: animDuration() });
     current = 0;
     fillSolution(res);
     updateStepPanel();
@@ -316,7 +327,7 @@ window.EG = window.EG || {};
   function onKey(e) {
     const t = e.target;
     const tag = t && t.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON') return;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (t && t.isContentEditable) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (!result) return;
@@ -330,6 +341,8 @@ window.EG = window.EG || {};
         e.preventDefault(); prev(); break;
       case ' ':
       case 'Spacebar':
+        // On a focused button, Space keeps its native click
+        if (tag === 'BUTTON') return;
         e.preventDefault(); togglePlay(); break;
       default:
         break;
@@ -374,6 +387,19 @@ window.EG = window.EG || {};
       stopPlay();
       goTo(parseInt(btn.dataset.step, 10));
     });
+
+    // A plain click on the sheet goes to the next step; a drag (pan) does not
+    let press = null;
+    els.sheet.addEventListener('pointerdown', (e) => {
+      press = e.button === 0 ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
+    });
+    els.sheet.addEventListener('pointerup', (e) => {
+      if (!press || e.pointerId !== press.id) return;
+      const moved = Math.hypot(e.clientX - press.x, e.clientY - press.y);
+      press = null;
+      if (moved <= 5 && result) next();
+    });
+    els.sheet.addEventListener('pointercancel', () => { press = null; });
 
     els.zoomIn.addEventListener('click', () => r.zoom(1.25));
     els.zoomOut.addEventListener('click', () => r.zoom(0.8));

@@ -347,6 +347,8 @@ h1, h2, h3, p { margin: 0; }
   gap: 6px;
   margin-bottom: 10px;
 }
+/* Fixed width so "Play" / "Pause" does not shift the buttons beside it */
+#play-btn { min-width: 64px; }
 .speed-row {
   display: flex;
   align-items: center;

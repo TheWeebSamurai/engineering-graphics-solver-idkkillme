@@ -78,8 +78,10 @@ Shape (all have `style`):
 ## render.js API (js/render.js)
 `const r = EG.createRenderer(svgElement)`
 - r.load(result)                 build the drawing, fit to view, show step 0
-- r.show(i)                      steps 0..i visible; step i highlighted (class "current"), later ones hidden
-- r.showAll()                    everything visible, nothing highlighted
+- r.show(i, {animate, duration}?) steps 0..i visible; step i highlighted (class "current"), later ones hidden.
+                                 With animate, step i's shapes are drawn progressively over `duration` ms.
+                                 Reduced motion (OS setting) draws instantly.
+- r.showAll()                    everything visible, nothing highlighted. showAll, load and print cancel any animation.
 - r.fit()                        reset zoom/pan to fit result.bounds
 - r.zoom(factor)
 - r.setConstruction(bool)        show/hide construction, projector, locus styles
@@ -99,6 +101,7 @@ Step panel: #sol-title, #sol-question, #sol-given (ul), #step-count, #step-title
   #step-list (ol, app fills with <li><button data-step="i">title</button></li>; current li gets class "active"),
   #checks (ul; li class "pass"/"fail"), #answers (dl)
 Containers: #input-panel, #solution-panel (hidden attr until loaded).
+The step controls and the speed row sit above the step card, so their position does not change with the step text.
 
 ## Other globals
 `EG.PROMPT` (string, js/prompt.js): the text the user pastes into an LLM, followed by their question.
